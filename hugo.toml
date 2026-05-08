@@ -1,0 +1,44 @@
+baseURL = "https://anvil-sec.com/"
+languageCode = "en-gb"
+title = "Anvil-Sec"
+theme = "anvil-sec"
+[pagination]
+  pagerSize = 9
+
+[params]
+  description = "Practical cybersecurity advice for everyone. Tools, tips, and honest reviews to keep you safe online."
+  author = "Anvil-Sec"
+  tagline = "Real security advice. No jargon."
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[related]
+  includeNewer = true
+  threshold = 30
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 70
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Reviews"
+    url = "/categories/reviews/"
+    weight = 2
+  [[menu.main]]
+    name = "Guides"
+    url = "/categories/guides/"
+    weight = 3
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 5

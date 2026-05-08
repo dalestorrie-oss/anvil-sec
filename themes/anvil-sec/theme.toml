@@ -1,0 +1,5 @@
+name = "anvil-sec"
+license = "MIT"
+licenselink = ""
+description = "Custom theme for Anvil-Sec"
+min_version = "0.110.0"

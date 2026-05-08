@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="site-logo">Anvil<span style="color:var(--accent)">-Sec</span></span>
+        <p>Practical cybersecurity advice for everyone — no jargon, no scare tactics. Just clear, honest guidance to help you stay safe online.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Content</h4>
+        <ul>
+          <li><a href="/categories/reviews/">Reviews</a></li>
+          <li><a href="/categories/guides/">Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="/tags/vpn/">VPNs</a></li>
+          <li><a href="/tags/password-manager/">Password Managers</a></li>
+          <li><a href="/tags/antivirus/">Antivirus</a></li>
+          <li><a href="/tags/home-network/">Home Network</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/disclaimer/">Affiliate Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Affiliate disclosure:</strong> Anvil-Sec may earn a commission if you purchase products through links on this site, at no extra cost to you. We only recommend tools we genuinely consider useful. Our reviews and opinions are our own.
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now.Year }} Anvil-Sec. All rights reserved.</span>
+      <span>Built with security in mind.</span>
+    </div>
+  </div>
+</footer>
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('main-nav');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+</script>

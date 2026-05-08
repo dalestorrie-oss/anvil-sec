@@ -1,0 +1,110 @@
+{{ define "main" }}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Cybersecurity Made Simple</span>
+      <h1>Stay safe online — <em>without</em> the complexity</h1>
+      <p>Honest reviews, practical guides, and plain-English advice to protect your digital life. No scare tactics, no jargon.</p>
+      <div class="hero-actions">
+        <a href="/categories/guides/" class="btn btn-primary">Read the guides →</a>
+        <a href="/categories/reviews/" class="btn btn-ghost">See reviews</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest posts -->
+<div class="container">
+  <div class="site-main">
+
+    <!-- Featured / Latest -->
+    <section style="margin-bottom: 4rem;">
+      <div class="section-header">
+        <h2>Latest Articles</h2>
+        <a href="/posts/">View all →</a>
+      </div>
+      <div class="card-grid">
+        {{ range first 7 (where .Site.RegularPages "Section" "posts") }}
+          {{ if eq (.RelPermalink) (index (first 1 (where $.Site.RegularPages "Section" "posts")) 0).RelPermalink }}
+          <!-- Featured first post -->
+          <article class="card card-featured">
+            <div class="card-img-placeholder">
+              {{ $cat := index .Params.categories 0 }}
+              {{ if eq $cat "Reviews" }}⭐{{ else if eq $cat "Guides" }}📖{{ else if eq $cat "News" }}🔔{{ else }}🔐{{ end }}
+            </div>
+            <div class="card-body">
+              <div class="card-category">{{ range first 1 .Params.categories }}{{ . }}{{ end }}</div>
+              <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+              <p class="card-excerpt">{{ .Summary | plainify | truncate 200 }}</p>
+              <div class="card-meta">
+                <span>{{ .Date.Format "2 Jan 2006" }}</span>
+                <span class="card-read-time">{{ .ReadingTime }} min read</span>
+              </div>
+            </div>
+          </article>
+          {{ else }}
+          <article class="card">
+            <div class="card-img-placeholder">
+              {{ if eq (index .Params.categories 0) "Reviews" }}⭐{{ else if eq (index .Params.categories 0) "Guides" }}📖{{ else }}🔔{{ end }}
+            </div>
+            <div class="card-body">
+              <div class="card-category">{{ range first 1 .Params.categories }}{{ . }}{{ end }}</div>
+              <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <p class="card-excerpt">{{ .Summary | plainify | truncate 120 }}</p>
+              <div class="card-meta">
+                <span>{{ .Date.Format "2 Jan 2006" }}</span>
+                <span class="card-read-time">{{ .ReadingTime }} min read</span>
+              </div>
+            </div>
+          </article>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+
+    <!-- Ad slot -->
+    <div class="ad-slot">Advertisement</div>
+
+    <!-- Reviews section -->
+    {{ $reviews := where .Site.RegularPages "Params.categories" "intersect" (slice "Reviews") }}
+    {{ if $reviews }}
+    <section style="margin-bottom: 4rem;">
+      <div class="section-header">
+        <h2>Product Reviews</h2>
+        <a href="/categories/reviews/">All reviews →</a>
+      </div>
+      <div class="card-grid">
+        {{ range first 3 $reviews }}
+        <article class="card">
+          <div class="card-img-placeholder">⭐</div>
+          <div class="card-body">
+            <div class="card-category">Review</div>
+            <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p class="card-excerpt">{{ .Summary | plainify | truncate 120 }}</p>
+            <div class="card-meta">
+              <span>{{ .Date.Format "2 Jan 2006" }}</span>
+              <span class="card-read-time">{{ .ReadingTime }} min read</span>
+            </div>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    <!-- Newsletter -->
+    <div class="newsletter-section">
+      <h2>Security tips in your inbox</h2>
+      <p>No spam. Just the occasional useful article when something important happens in the security world.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="your@email.com">
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{{ end }}
